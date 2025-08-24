@@ -1,9 +1,9 @@
-RFID Based Door Access System with OLED & Servo Motor
-
+**RFID Based Door Access System with OLED & Servo Motor
+**
 This project is a prototype door access control system built using an Arduino, RFID reader (RC522), OLED display (SSD1306), and a servo motor (SM-S2309S).
 The system allows only authorized RFID cards to open the door (via the servo motor) and displays a welcome message on the OLED screen. Unauthorized cards trigger an "Access Denied" message.
 
-📌 Features
+📌 **Features**
 
 Detects RFID card UID using MFRC522 RFID module.
 
@@ -15,8 +15,8 @@ Denies access for unknown cards.
 
 Serial monitor shows UID logs for debugging.
 
-🛠 Hardware Requirements
-
+**🛠 Hardware Requirements
+**
 Arduino Uno / Nano / Mega
 
 MFRC522 RFID Reader (13.56 MHz)
@@ -29,8 +29,9 @@ Jumper wires
 
 Breadboard / Prototype setup
 
-🔌 Circuit Connections
-RFID Module (MFRC522 → Arduino UNO)
+**🔌 Circuit Connections
+**
+**RFID Module (MFRC522 → Arduino UNO)**
 RFID Pin	Arduino Pin
 SDA	D10
 SCK	D13
@@ -39,8 +40,8 @@ MISO	D12
 RST	D9
 3.3V	3.3V
 GND	GND
-OLED Display (SSD1306 → Arduino UNO, I2C)
-OLED Pin	Arduino Pin
+**OLED Display (SSD1306 → Arduino UNO, I2C)
+**OLED Pin	Arduino Pin
 VCC	5V
 GND	GND
 SDA	A4
