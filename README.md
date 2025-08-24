@@ -1,122 +1,63 @@
-**RFID Based Door Access System with OLED & Servo Motor
-**
-This project is a prototype door access control system built using an Arduino, RFID reader (RC522), OLED display (SSD1306), and a servo motor (SM-S2309S).
-The system allows only authorized RFID cards to open the door (via the servo motor) and displays a welcome message on the OLED screen. Unauthorized cards trigger an "Access Denied" message.
+# 🔐 RFID Based Door Access System (Arduino + OLED + Servo)
 
-📌 **Features**
+This project is a **prototype door access control system** built using an **Arduino**, **RFID reader (RC522)**, **OLED display (SSD1306)**, and a **servo motor (SM-S2309S)**.  
+It scans RFID cards, verifies if the cardholder is authorized, displays a personalized welcome message, and rotates the servo to simulate door opening. Unauthorized cards are denied access.
 
-Detects RFID card UID using MFRC522 RFID module.
+---
 
-Displays user-specific welcome messages on the OLED screen (128x32 SSD1306).
+## ✨ Features
+- ✅ Detects RFID card UID using **MFRC522** RFID module.  
+- ✅ Displays **user-specific welcome messages** on the OLED screen.  
+- ✅ Operates a **servo motor** to unlock the door for authorized users.  
+- ✅ Displays **Access Denied** for unknown RFID tags.  
+- ✅ Serial monitor logs all scanned card UIDs.  
 
-Operates a servo motor to simulate door opening and closing.
+---
 
-Denies access for unknown cards.
+## 🛠 Hardware Requirements
+- Arduino Uno / Nano / Mega  
+- MFRC522 RFID Reader (13.56 MHz)  
+- 0.96" SSD1306 OLED Display (I2C)  
+- Servo Motor (SM-S2309S or similar)  
+- Jumper wires & Breadboard  
 
-Serial monitor shows UID logs for debugging.
+---
 
-**🛠 Hardware Requirements
-**
-Arduino Uno / Nano / Mega
+## 🔌 Circuit Connections
 
-MFRC522 RFID Reader (13.56 MHz)
+### RFID Module (MFRC522 → Arduino UNO)
+| RFID Pin | Arduino Pin |
+|----------|-------------|
+| SDA      | D10         |
+| SCK      | D13         |
+| MOSI     | D11         |
+| MISO     | D12         |
+| RST      | D9          |
+| 3.3V     | 3.3V        |
+| GND      | GND         |
 
-0.96" SSD1306 OLED Display (I2C)
+### OLED Display (SSD1306 → Arduino UNO, I2C)
+| OLED Pin | Arduino Pin |
+|----------|-------------|
+| VCC      | 5V          |
+| GND      | GND         |
+| SDA      | A4          |
+| SCL      | A5          |
 
-Servo Motor (SM-S2309S or similar)
+### Servo Motor
+| Servo Pin | Arduino Pin |
+|-----------|-------------|
+| Signal    | D6          |
+| VCC       | 5V          |
+| GND       | GND         |
 
-Jumper wires
+---
 
-Breadboard / Prototype setup
+## 📄 Code Workflow
+1. RFID tag UID is read.  
+2. UID is compared against predefined list (`rfid_tags[]`).  
+3. If **authorized** → OLED shows `WELCOME <NAME>` + “Door opened” and servo rotates.  
+4. If **unauthorized** → OLED shows `Access Denied, Unknown User!`.  
+5. Servo resets back after 1 second, and system waits for next scan.  
 
-**🔌 Circuit Connections
-**
-**RFID Module (MFRC522 → Arduino UNO)**
-RFID Pin	Arduino Pin
-SDA	D10
-SCK	D13
-MOSI	D11
-MISO	D12
-RST	D9
-3.3V	3.3V
-GND	GND
-**OLED Display (SSD1306 → Arduino UNO, I2C)
-**OLED Pin	Arduino Pin
-VCC	5V
-GND	GND
-SDA	A4
-SCL	A5
-Servo Motor
-Servo Pin	Arduino Pin
-Signal	D6
-VCC	5V
-GND	GND
-📄 Code Overview
-
-Predefined RFID card UIDs are stored in rfid_tags[].
-
-Corresponding user names/messages are stored in messages[].
-
-When a card is scanned:
-
-UID is read and compared against the stored list.
-
-If authorized → Welcome message is shown and motor rotates (door opens).
-
-If not authorized → "Access Denied" message is displayed.
-
-After 1 second, motor resets (door closes) and the system is ready for the next scan.
-
-🚀 How to Use
-
-Upload the code to Arduino.
-
-Power on the circuit.
-
-OLED will display:
-
-SCAN YOUR
-CARDS TO ENTER
-
-
-Scan your RFID card:
-
-If authorized → OLED shows WELCOME <NAME> and "Door opened". Servo rotates.
-
-If unauthorized → OLED shows Access Denied, Unknown User!.
-
-🧾 Example Output
-
-Serial Monitor:
-
-RFID Reader is successfully initialized
-UID of the card: 4d67ec3
-WELCOME PRABHAV
-
-
-OLED Display:
-
-WELCOME PRABHAV
-Door opened
-
-📚 Dependencies (Arduino Libraries)
-
-Install these libraries via Arduino IDE Library Manager:
-
-MFRC522 by Miguel Balboa
-
-Adafruit GFX Library
-
-Adafruit SSD1306
-
-Servo (built-in)
-
-📷 Future Improvements
-
-Add buzzer feedback for access denied.
-
-Log attendance data to SD card / cloud.
-
-Add keypad for PIN + RFID dual authentication.
-
-Implement mobile app integration.
+---
